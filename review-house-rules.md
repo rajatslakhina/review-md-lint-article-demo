@@ -1,0 +1,2 @@
+- A `.houseConvention` finding is never `.blocking`; only documented limits and findings labelled `.cautiousReading` fail CI
+- Every message in `ReviewMDLinter` names the file or include line and says how to fix it
