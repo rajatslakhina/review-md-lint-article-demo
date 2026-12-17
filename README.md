@@ -7,7 +7,7 @@ Independent project; not affiliated with or endorsed by Anthropic. This reposito
 - **Blocking** findings: a limit documented on [Customize Code Review](https://code.claude.com/docs/en/code-review-customize) (the page for the managed GitHub service) means something you wrote would be skipped or left as plain text. Fail CI on these. The [local review docs](https://code.claude.com/docs/en/code-review-local) share the subdirectory skip list but say nothing about includes or links, and [Claude Code 2.1.337](https://code.claude.com/docs/en/changelog) fixed local `/code-review` skipping rules past 150,000 bytes. One file feeds both, so the linter checks the service's documented limits.
 - **Advisory** findings: my own house convention, not Anthropic's. A rule that leans on a word like "clean" or "properly", or names no path, type or symbol in backticks, is hard for any reviewer to check against a diff. These never fail CI.
 
-Article: (added after publish)
+Article: [Claude Code Now Follows Your REVIEW.md. Lint It Like Code.](https://medium.com/@er.rajatlakhina/claude-code-now-follows-your-review-md-lint-it-like-code-33d948600d44)
 
 ![Two iPhone Simulator screenshots of the demo app. Left, the first draft fails with 2 blocking and 3 advisory findings. Right, the fixed version passes with none.](docs/simulator.png)
 
@@ -51,7 +51,7 @@ The advisory checks are `vagueRule`, `unscopedRule` and `includeUnderExclusionHe
 
 ## Use it in your app
 
-Add the package to a test target. The library needs Swift 6 tools (Xcode 16 or later) and iOS 16 or macOS 13; the demo app needs iOS 18. It's tested with Xcode 27.3 (Swift 6.4.4) on macOS 27.3 locally, and in CI on GitHub's `macos-26` image with CI_XCODE; it's untested below CI_XCODE. In `Package.swift`:
+Add the package to a test target. The library needs Swift 6 tools (Xcode 16 or later) and iOS 16 or macOS 13; the demo app needs iOS 18. It's tested with Xcode 27.3 (Swift 6.4.4) on macOS 27.3 locally, and in CI on GitHub's `macos-26` image with Xcode 26.6; it's untested below Xcode 26.6. In `Package.swift`:
 
 ```swift
 .package(url: "https://github.com/rajatslakhina/review-md-lint-article-demo", from: "1.0.0"),
@@ -167,7 +167,7 @@ Verified on macOS 27.3 with Xcode 27.3 (Swift 6.4.4) by `bash Scripts/verify.sh`
 - `rm -rf .build && swift build -Xswiftc -warnings-as-errors`: succeeded; `swift build --build-tests -Xswiftc -warnings-as-errors`: succeeded.
 - `swift test --no-parallel`: 115 tests in 4 suites passed.
 - `Demo.xcodeproj` built for a new iPhone 18 Pro Simulator (iOS 27.3); both samples launched, the app was still running after each launch, and the screenshots in `Demo/Screenshots/` come from that run. The device was deleted afterwards.
-- CI: (added after push)
+- CI: passed on GitHub's `macos-26` image with Xcode 26.6 (Swift 6.3.3): build with warnings as errors, 115 tests, and the demo app built and launched on the iOS Simulator ([run 50107008376](https://github.com/rajatslakhina/review-md-lint-article-demo/actions/runs/50107008376)).
 - Full log: `verify.log`, attached to the v1.0.0 release.
 
 ## Sources
